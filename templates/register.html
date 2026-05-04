@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --ink:     #0d0d0d;
+            --paper:   #f5f2eb;
+            --accent:  #c8432a;
+            --muted:   #8a8075;
+            --border:  #d9d3c8;
+            --field-bg:#edeae2;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--paper);
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .left-panel {
+            background: var(--ink);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .left-panel::before {
+            content: '';
+            position: absolute;
+            width: 500px; height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #c8432a22 0%, transparent 70%);
+            bottom: -100px; right: -100px;
+        }
+
+        .brand {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.4rem;
+            color: #fff;
+            letter-spacing: -0.02em;
+        }
+
+        .brand span { color: var(--accent); }
+
+        .left-copy { position: relative; z-index: 1; }
+
+        .left-copy h1 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: clamp(2.5rem, 4vw, 3.8rem);
+            color: #fff;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: 1.25rem;
+        }
+
+        .left-copy h1 em { font-style: normal; color: var(--accent); }
+
+        .left-copy p {
+            color: #aaa49a;
+            font-size: 1rem;
+            line-height: 1.7;
+            max-width: 340px;
+        }
+
+        .left-footer { color: #555; font-size: 0.8rem; }
+
+        .right-panel {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 2rem;
+        }
+
+        .form-wrap {
+            width: 100%;
+            max-width: 400px;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-wrap h2 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--ink);
+            letter-spacing: -0.03em;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-wrap .tagline {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .field { margin-bottom: 1.15rem; }
+
+        .field label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 500;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 0.45rem;
+        }
+
+        .field input {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background: var(--field-bg);
+            border: 1.5px solid transparent;
+            border-radius: 8px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.97rem;
+            color: var(--ink);
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .field input:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: #fff;
+        }
+
+        .error-box {
+            background: #fde8e4;
+            border: 1px solid #f5bdb4;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 0.88rem;
+            color: var(--accent);
+            margin-bottom: 1.25rem;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 0.9rem;
+            background: var(--ink);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            margin-top: 0.5rem;
+        }
+
+        .btn-primary:hover  { background: #222; }
+        .btn-primary:active { transform: scale(0.98); }
+
+        .hint {
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-top: 0.4rem;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin: 1.5rem 0;
+            color: var(--border);
+            font-size: 0.8rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .form-footer {
+            text-align: center;
+            font-size: 0.875rem;
+            color: var(--muted);
+        }
+
+        .form-footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .form-footer a:hover { text-decoration: underline; }
+
+        @media (max-width: 680px) {
+            body { grid-template-columns: 1fr; }
+            .left-panel { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="left-panel">
+        <div class="brand">auth<span>.</span>app</div>
+        <div class="left-copy">
+            <h1>Join us<br><em>today.</em></h1>
+            <p>Create an account in seconds and get instant access to everything we have to offer.</p>
+        </div>
+        <div class="left-footer">&copy; 2025 auth.app</div>
+    </div>
+
+    <div class="right-panel">
+        <div class="form-wrap">
+            <h2>Create account</h2>
+            <p class="tagline">Fill in the details below to get started</p>
+
+            {% if error %}
+            <div class="error-box">{{ error }}</div>
+            {% endif %}
+
+            <!-- FIX: Plain HTML form POST — Flask reads request.form correctly -->
+            <!-- FIX: Field name is 'username' (not 'fullname') to match Flask route -->
+            <!-- FIX: Added email field, which is now stored in DB -->
+            <form action="/register" method="POST">
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="john_doe" required autocomplete="username">
+                </div>
+                <div class="field">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="john@example.com" required autocomplete="email">
+                </div>
+                <div class="field">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="••••••••" required autocomplete="new-password">
+                    <p class="hint">Use at least 8 characters</p>
+                </div>
+                <button type="submit" class="btn-primary">Create Account &rarr;</button>
+            </form>
+
+            <div class="divider">or</div>
+
+            <p class="form-footer">
+                Already have an account? <a href="/login">Sign in</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

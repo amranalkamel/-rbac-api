@@ -1,0 +1,5 @@
+# .gitignore  (commit this)
+.env
+*.db
+security.log
+__pycache__/

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile — {{ user.username }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --ink:     #0d0d0d;
+            --paper:   #f5f2eb;
+            --accent:  #c8432a;
+            --muted:   #8a8075;
+            --border:  #d9d3c8;
+            --card-bg: #fff;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--paper);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- NAV --- */
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.25rem 2.5rem;
+            background: var(--ink);
+        }
+
+        .brand {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: #fff;
+            letter-spacing: -0.02em;
+            text-decoration: none;
+        }
+
+        .brand span { color: var(--accent); }
+
+        /* FIX: Logout is a POST form, not a GET link */
+        .btn-logout {
+            background: transparent;
+            border: 1.5px solid #444;
+            color: #aaa;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.85rem;
+            padding: 0.5rem 1.1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .btn-logout:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        /* --- MAIN --- */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1.5rem;
+        }
+
+        .profile-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            width: 100%;
+            max-width: 480px;
+            overflow: hidden;
+            animation: fadeUp 0.45s ease both;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Card header strip */
+        .card-header {
+            background: var(--ink);
+            padding: 2rem 2rem 3.5rem;
+            position: relative;
+        }
+
+        .card-header-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            color: #666;
+            text-transform: uppercase;
+        }
+
+        /* Avatar bubble — overlaps header and body */
+        .avatar-wrap {
+            position: absolute;
+            bottom: -2.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 4px solid var(--card-bg);
+            display: block;
+            background: var(--accent);
+            color: #fff;
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+        }
+
+        /* Card body */
+        .card-body {
+            padding: 3.5rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .card-body h2 {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--ink);
+            letter-spacing: -0.02em;
+            margin-bottom: 0.25rem;
+        }
+
+        .card-body .email-line {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 1.75rem;
+        }
+
+        /* Role badge */
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .role-badge.admin {
+            background: #fff3f1;
+            color: var(--accent);
+            border: 1.5px solid #f5bdb4;
+        }
+
+        .role-badge.user {
+            background: #f0f0ec;
+            color: #555;
+            border: 1.5px solid var(--border);
+        }
+
+        .role-badge::before {
+            content: '';
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: currentColor;
+            opacity: 0.7;
+        }
+
+        /* Info rows */
+        .info-rows {
+            margin-top: 2rem;
+            text-align: left;
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #f0ede6;
+        }
+
+        .info-row:last-child { border-bottom: none; }
+
+        .info-row-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .info-row-value {
+            font-size: 0.93rem;
+            color: var(--ink);
+            font-weight: 400;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="brand">auth<span>.</span>app</a>
+
+        <!-- FIX: POST to /logout, not GET to /logout -->
+        <form action="/logout" method="POST">
+            <button type="submit" class="btn-logout">Sign out</button>
+        </form>
+    </nav>
+
+    <main>
+        <div class="profile-card">
+            <div class="card-header">
+                <div class="card-header-label">Your profile</div>
+                <div class="avatar-wrap">
+                    <!-- FIX: Avatar uses first letter of username, no external image needed -->
+                    <div class="avatar">{{ user.username[0] | upper }}</div>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <h2>{{ user.username }}</h2>
+
+                <!-- FIX: user.email now exists because we added it to the DB + query -->
+                <div class="email-line">
+                    {% if user.email %}{{ user.email }}{% else %}No email on file{% endif %}
+                </div>
+
+                <div>
+                    <span class="role-badge {% if user.role == 'Admin' %}admin{% else %}user{% endif %}">
+                        {{ user.role }}
+                    </span>
+                </div>
+
+                <div class="info-rows">
+                    <div class="info-row">
+                        <span class="info-row-label">Username</span>
+                        <span class="info-row-value">{{ user.username }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-row-label">Email</span>
+                        <span class="info-row-value">
+                            {% if user.email %}{{ user.email }}{% else %}—{% endif %}
+                        </span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-row-label">Role</span>
+                        <span class="info-row-value">{{ user.role }}</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
